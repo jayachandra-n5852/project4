@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form Table</title>
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --danger-red: #d93025;
+            --bg-light: #f8f9fa;
+            --border-color: #dadce0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* --- Entry Screen --- */
+        #entry-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #2c3e50;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-access {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- Dashboard --- */
+        #main-dashboard { display: none; }
+
+        header {
+            background: var(--bg-light);
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-back {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .toolbar {
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Colored Search Button */
+        .search-group {
+            display: flex;
+            border: 2px solid var(--primary-blue);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            padding: 10px;
+            border: none;
+            outline: none;
+            width: 250px;
+        }
+
+        .btn-search {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- Form Table Style --- */
+        .table-container { padding: 0 40px; }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px; /* Medium spacing between rows */
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 20px;
+            color: #5f6368;
+            font-size: 13px;
+        }
+
+        tr.form-row {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        td {
+            padding: 20px; /* Medium internal spacing */
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td:first-child { border-left: 1px solid var(--border-color); border-radius: 8px 0 0 8px; }
+        td:last-child { border-right: 1px solid var(--border-color); border-radius: 0 8px 8px 0; }
+
+        /* Form Inputs inside Table */
+        .table-input {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            background: #fdfdfd;
+            font-size: 14px;
+        }
+
+        .table-input:focus {
+            border-color: var(--primary-blue);
+            background: #fff;
+        }
+
+        .emp-label { font-weight: bold; color: #202124; display: block; }
+        .emp-id-label { font-size: 11px; color: #70757a; }
+
+        /* Action Buttons Group */
+        .action-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-update {
+            background: #34a853;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete {
+            background: white;
+            color: var(--danger-red);
+            border: 1px solid var(--danger-red);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover { background: var(--danger-red); color: white; }
+
+    </style>
+</head>
+<body>
+
+    <div id="entry-screen">
+        <div class="login-card">
+            <h2>Employee Management</h2>
+            <button class="btn-access" onclick="toggleView(true)">Open Form Interface</button>
+        </div>
+    </div>
+
+    <div id="main-dashboard">
+        <header>
+            <button class="btn-back" onclick="toggleView(false)">← Back</button>
+            <span>EDITABLE EMPLOYEE RECORDS</span>
+        </header>
+
+        <div class="toolbar">
+            <h2 style="margin:0; font-weight: normal;">Staff Directory</h2>
+            <div class="search-group">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by name..." onkeyup="filterTable()">
+                <button class="btn-search">Search</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="employeeTable">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Employee & ID</th>
+                        <th style="width: 20%;">City</th>
+                        <th style="width: 10%;">Age</th>
+                        <th style="width: 25%;">Designation</th>
+                        <th style="width: 25%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const employees = [
+            {name: "Ravi Teja", id: "10443", city: "Hyderabad", age: 32, desig: "Architect"},
+            {name: "Samantha", id: "10444", city: "Chennai", age: 31, desig: "Lead Consultant"},
+            {name: "Srinivas Rao", id: "10445", city: "Vijayawada", age: 45, desig: "Director"},
+            {name: "Harika", id: "10446", city: "Hyderabad", age: 27, desig: "Analyst"},
+            {name: "Jhanu", id: "10447", city: "Visakhapatnam", age: 24, desig: "Engineer"},
+            {name: "Rama Rao", id: "10448", city: "Guntur", age: 52, desig: "Sr Manager"},
+            {name: "Anitha Reddy", id: "10449", city: "Tirupati", age: 28, desig: "HR Specialist"},
+            {name: "Kalyan C.", id: "10450", city: "Nellore", age: 38, desig: "Operations"},
+            {name: "Jyothi Lakshmi", id: "10451", city: "Kakinada", age: 30, desig: "Marketing"},
+            {name: "Venkatesh", id: "10452", city: "Ongole", age: 48, desig: "Accountant"},
+            {name: "Sai Kumar", id: "10453", city: "Kurnool", age: 25, desig: "Junior Dev"}
+        ];
+
+        function renderTable() {
+            const body = document.getElementById('tableBody');
+            body.innerHTML = employees.map((emp, index) => `
+                <tr class="form-row">
+                    <td>
+                        <span class="emp-label">${emp.name}</span>
+                        <span class="emp-id-label">ID: ${emp.id}</span>
+                    </td>
+                    <td><input type="text" class="table-input" value="${emp.city}"></td>
+                    <td><input type="number" class="table-input" value="${emp.age}"></td>
+                    <td><input type="text" class="table-input" value="${emp.desig}"></td>
+                    <td>
+                        <div class="action-group">
+                            <button class="btn-update" onclick="alert('Record Updated!')">Update</button>
+                            <button class="btn-delete" onclick="removeRow(this)">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleView(show) {
+            document.getElementById('entry-screen').style.display = show ? 'none' : 'flex';
+            document.getElementById('main-dashboard').style.display = show ? 'block' : 'none';
+            if(show) renderTable();
+        }
+
+        function removeRow(btn) {
+            if(confirm("Delete this form entry?")) {
+                btn.closest('tr').remove();
+            }
+        }
+
+        function filterTable() {
+            let filter = document.getElementById("searchInput").value.toUpperCase();
+            let rows = document.querySelectorAll(".form-row");
+            rows.forEach(row => {
+                let name = row.querySelector(".emp-label").innerText;
+                row.style.display = name.toUpperCase().includes(filter) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>
