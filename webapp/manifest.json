@@ -9,23 +9,10 @@
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
-    "resources": "resources.json",
-    "sourceTemplate": {
-      "id": "@sap/generator-fiori:basic",
-      "version": "1.22.0",
-      "toolsId": "210ab735-07cc-4077-bfea-832109fd04b8"
-    }
+    "resources": "resources.json"
   },
   "sap.ui": {
     "technology": "UI5",
-    "icons": {
-      "icon": "",
-      "favIcon": "",
-      "phone": "",
-      "phone@2": "",
-      "tablet": "",
-      "tablet@2": ""
-    },
     "deviceTypes": {
       "desktop": true,
       "tablet": true,
@@ -38,7 +25,9 @@
       "minUI5Version": "1.146.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.table": {}
       }
     },
     "contentDensities": {
@@ -51,6 +40,10 @@
         "settings": {
           "bundleName": "project4.i18n.i18n"
         }
+      },
+      "": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Employees.json"
       }
     },
     "resources": {
@@ -75,16 +68,29 @@
       "routes": [
         {
           "name": "RouteView1",
-          "pattern": ":?query:",
+          "pattern": "",
           "target": [
             "TargetView1"
+          ]
+        },
+        {
+          "name": "RouteDetail",
+          "pattern": "Detail/{empPath}",
+          "target": [
+            "TargetDetail"
           ]
         }
       ],
       "targets": {
         "TargetView1": {
           "id": "View1",
-          "name": "View1"
+          "name": "View1",
+          "level": 1
+        },
+        "TargetDetail": {
+          "id": "Detail",
+          "name": "Detail",
+          "level": 2
         }
       }
     },

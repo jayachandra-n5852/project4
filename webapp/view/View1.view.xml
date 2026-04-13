@@ -1,6 +1,55 @@
-<mvc:View controllerName="project4.controller.View1"
-    xmlns:mvc="sap.ui.core.mvc"
+<mvc:View 
+    controllerName="project4.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" 
     xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    
+    <Page title="Employee Management">
+        <content>
+            <Table id="idEmployeeTable" 
+                   items="{path: '/Employees'}" 
+                   sticky="ColumnHeaders,HeaderToolbar" 
+                   growing="true" 
+                   growingThreshold="10"
+                   mode="Delete"
+                   delete=".onDeleteEmployee">
+                
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Team Members" level="H2"/>
+                        <ToolbarSpacer />
+                        <SearchField width="30%" search=".onSearch" placeholder="Search by name..."/>
+                        <Button icon="sap-icon://add" press=".onAddEmployee" type="Emphasized" tooltip="Add New Employee"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="12rem">
+                        <Text text="Employee Name" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Designation" />
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="Salary (INR)" />
+                    </Column>
+                    <Column hAlign="Center" width="8rem">
+                        <Text text="Status" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Navigation" press=".onRowPress">
+                        <cells>
+                            <ObjectIdentifier title="{name}" text="{empId}"/>
+                            <Text text="{role}" />
+                            <ObjectNumber number="{salary}" unit="₹" 
+                                          state="{= ${salary} > 50000 ? 'Success' : 'None' }"/>
+                            <ObjectStatus text="{status}" 
+                                          state="{= ${status} === 'Active' ? 'Success' : 'Warning' }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
     </Page>
 </mvc:View>

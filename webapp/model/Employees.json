@@ -1,0 +1,114 @@
+{
+  "Employees": [
+    {
+      "empId": "E001",
+      "name": "Rama Rao",
+      "role": "Lead Developer",
+      "salary": 75000,
+      "status": "Active",
+      "address": "Tirupati, Andhra Pradesh",
+      "study": "B.Tech Computer Science",
+      "marriage": "Married"
+    },
+    {
+      "empId": "E002",
+      "name": "Jhanu",
+      "role": "UI/UX Designer",
+      "salary": 45000,
+      "status": "Active",
+      "address": "Hyderabad, Telangana",
+      "study": "Master of Design",
+      "marriage": "Single"
+    },
+    {
+      "empId": "E003",
+      "name": "Harika",
+      "role": "QA Engineer",
+      "salary": 42000,
+      "status": "Inactive",
+      "address": "Bangalore, Karnataka",
+      "study": "B.Sc Information Technology",
+      "marriage": "Single"
+    },
+    {
+      "empId": "E004",
+      "name": "Samantha",
+      "role": "Product Manager",
+      "salary": 90000,
+      "status": "Active",
+      "address": "Chennai, Tamil Nadu",
+      "study": "MBA in Operations",
+      "marriage": "Married"
+    },
+    {
+      "empId": "E005",
+      "name": "Arjun",
+      "role": "Backend Developer",
+      "salary": 68000,
+      "status": "Active",
+      "address": "Vizag, Andhra Pradesh",
+      "study": "M.Tech Software Engineering",
+      "marriage": "Single"
+    },
+    {
+      "empId": "E006",
+      "name": "Priya",
+      "role": "Data Analyst",
+      "salary": 55000,
+      "status": "Active",
+      "address": "Pune, Maharashtra",
+      "study": "M.Sc Statistics",
+      "marriage": "Married"
+    },
+    {
+      "empId": "E007",
+      "name": "Kiran",
+      "role": "DevOps Engineer",
+      "salary": 72000,
+      "status": "Active",
+      "address": "Mumbai, Maharashtra",
+      "study": "B.Tech Electronics",
+      "marriage": "Single"
+    },
+    {
+      "empId": "E008",
+      "name": "Sneha",
+      "role": "Frontend Developer",
+      "salary": 48000,
+      "status": "Inactive",
+      "address": "Kochi, Kerala",
+      "study": "B.E. Computer Science",
+      "marriage": "Single"
+    },
+    {
+      "empId": "E009",
+      "name": "Vikram",
+      "role": "Cloud Architect",
+      "salary": 110000,
+      "status": "Active",
+      "address": "Gurgaon, Haryana",
+      "study": "PhD in Cloud Computing",
+      "marriage": "Married"
+    },
+    {
+      "empId": "E010",
+      "name": "Meera",
+      "role": "HR Manager",
+      "salary": 60000,
+      "status": "Active",
+      "address": "Delhi",
+      "study": "MA in Human Resources",
+      "marriage": "Married"
+    },
+    {
+      "empId": "E011",
+      "name": "Siddharth",
+      "role": "Security Specialist",
+      "salary": 85000,
+      "status": "Active",
+      "address": "Ahmedabad, Gujarat",
+      "study": "B.Tech Cybersecurity",
+      "marriage": "Single"
+    }
+  ]
+}

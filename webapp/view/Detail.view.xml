@@ -1,0 +1,31 @@
+<mvc:View 
+    controllerName="project4.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" 
+    xmlns:f="sap.ui.layout.form">
+    <Page title="Employee Profile" showNavButton="true" navButtonPress=".onNavBack">
+        <ObjectHeader title="{name}" number="{salary}" numberUnit="INR" intro="{empId}">
+            <statuses>
+                <ObjectStatus text="{status}" state="{= ${status} === 'Active' ? 'Success' : 'Error' }" />
+            </statuses>
+        </ObjectHeader>
+        
+        <content>
+            <f:SimpleForm title="Additional Information" editable="false" layout="ResponsiveGridLayout">
+                <f:content>
+                    <Label text="Designation" />
+                    <Text text="{role}" />
+
+                    <Label text="Education / Study" />
+                    <Text text="{study}" />
+
+                    <Label text="Home Address" />
+                    <Text text="{address}" />
+
+                    <Label text="Marital Status" />
+                    <Text text="{marriage}" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>
